@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Names Alphabetically</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 15px;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 7px;
+            width: 120px;
+            margin-right: 5px;
+        }
+
+        button {
+            background-color: #087df0;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #nameList {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+
+        .name {
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .name:nth-child(odd) {
+            background-color: #f2f2f2;
+        }
+
+        .name:nth-child(even) {
+            background-color: white;
+        }
+
+        .name:hover {
+            background-color: #dceeff;
+        }
+
+        #message {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>5. Sort Names Alphabetically</h2>
+
+        <!-- Input field -->
+        <input type="text" id="nameInput"
+               placeholder="Enter a name">
+
+        <!-- Buttons -->
+        <button onclick="addName()">Add Name</button>
+
+        <button onclick="sortNames()">Sort</button>
+
+        <button onclick="resetNames()">Reset</button>
+
+        <!-- Message -->
+        <p id="message"></p>
+
+        <!-- Display names -->
+        <div id="nameList"></div>
+
+    </div>
+
+    <script>
+
+        // Array to store names
+        let names = [];
+
+        // Function to add a name
+        function addName() {
+
+            let input = document.getElementById("nameInput");
+
+            let name = input.value.trim();
+
+            if (name === "") {
+
+                document.getElementById("message").innerHTML =
+                    "Please enter a name.";
+
+                return;
+            }
+
+            // Add name to array
+            names.push(name);
+
+            // Clear message
+            document.getElementById("message").innerHTML = "";
+
+            // Display names
+            displayNames();
+
+            // Clear input
+            input.value = "";
+        }
+
+        // Function to display names
+        function displayNames() {
+
+            let nameList = document.getElementById("nameList");
+
+            nameList.innerHTML = "";
+
+            names.forEach(function(name) {
+
+                let div = document.createElement("div");
+
+                div.className = "name";
+
+                div.textContent = name;
+
+                nameList.appendChild(div);
+
+            });
+        }
+
+        // Function to sort names
+        function sortNames() {
+
+            // Sort names alphabetically
+            names.sort(function(a, b) {
+
+                return a.localeCompare(b, undefined, {
+                    sensitivity: "base"
+                });
+
+            });
+
+            // Display sorted names
+            displayNames();
+        }
+
+        // Function to reset names
+        function resetNames() {
+
+            // Clear array
+            names = [];
+
+            // Clear input
+            document.getElementById("nameInput").value = "";
+
+            // Clear message
+            document.getElementById("message").innerHTML = "";
+
+            // Clear displayed names
+            displayNames();
+        }
+
+    </script>
+
+</body>
+</html>

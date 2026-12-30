@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even and Odd Number Filter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 75%;
+            padding: 8px;
+            margin-right: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            margin: 5px 3px 10px 0;
+        }
+
+        .addBtn {
+            background-color: #087df0;
+        }
+
+        .evenBtn {
+            background-color: green;
+        }
+
+        .oddBtn {
+            background-color: orange;
+        }
+
+        .clearBtn {
+            background-color: red;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .original {
+            border: 1px solid #087df0;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .original h4 {
+            background-color: #087df0;
+            color: white;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .evenBox {
+            border: 1px solid green;
+            border-radius: 5px;
+            width: 48%;
+        }
+
+        .evenBox h4 {
+            background-color: green;
+            color: white;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .oddBox {
+            border: 1px solid orange;
+            border-radius: 5px;
+            width: 48%;
+        }
+
+        .oddBox h4 {
+            background-color: orange;
+            color: black;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .numberList {
+            padding: 10px;
+            min-height: 25px;
+        }
+
+        .number {
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 5px 8px;
+            margin: 3px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .resultContainer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        #message {
+            color: red;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            input {
+                width: 65%;
+            }
+
+            .resultContainer {
+                flex-direction: column;
+            }
+
+            .evenBox, .oddBox {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>4. Even and Odd Number Filter</h2>
+
+        <!-- Input field -->
+        <input type="number" id="numberInput"
+               placeholder="Enter a number">
+
+        <button class="addBtn" onclick="addNumber()">
+            Add Number
+        </button>
+
+        <p id="message"></p>
+
+        <!-- Filter buttons -->
+        <button class="evenBtn" onclick="showEven()">
+            Show Even
+        </button>
+
+        <button class="oddBtn" onclick="showOdd()">
+            Show Odd
+        </button>
+
+        <button class="clearBtn" onclick="clearAll()">
+            Clear
+        </button>
+
+        <!-- Original Array -->
+        <div class="original">
+
+            <h4>Original Array</h4>
+
+            <div class="numberList" id="originalList"></div>
+
+        </div>
+
+        <!-- Even and Odd Arrays -->
+        <div class="resultContainer">
+
+            <div class="evenBox">
+
+                <h4>Even Numbers</h4>
+
+                <div class="numberList" id="evenList"></div>
+
+            </div>
+
+            <div class="oddBox">
+
+                <h4>Odd Numbers</h4>
+
+                <div class="numberList" id="oddList"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Arrays to store numbers
+        let numbers = [];
+
+        let evenNumbers = [];
+
+        let oddNumbers = [];
+
+        // Function to add number
+        function addNumber() {
+
+            let input = document.getElementById("numberInput");
+
+            let value = input.value;
+
+            let message = document.getElementById("message");
+
+            if (value.trim() === "") {
+                message.innerHTML = "Please enter a valid whole number.";
+                return;
+            }
+
+            let number = Number(value);
+
+            if (!Number.isInteger(number)) {
+                message.innerHTML = "Please enter a valid whole number.";
+                return;
+            }
+
+            // Add number to original array
+            numbers.push(number);
+
+            message.innerHTML = "";
+
+            // Display original array
+            displayNumbers("originalList", numbers);
+
+            // Clear input
+            input.value = "";
+
+            // Reset previous filtered results
+            evenNumbers = [];
+            oddNumbers = [];
+
+            displayNumbers("evenList", evenNumbers);
+            displayNumbers("oddList", oddNumbers);
+        }
+
+        // Function to display numbers
+        function displayNumbers(elementId, array) {
+
+            let list = document.getElementById(elementId);
+
+            list.innerHTML = "";
+
+            array.forEach(function(number) {
+
+                let span = document.createElement("span");
+
+                span.className = "number";
+
+                span.textContent = number;
+
+                list.appendChild(span);
+
+            });
+        }
+
+        // Function to show even numbers
+        function showEven() {
+
+            evenNumbers = numbers.filter(function(number) {
+                return number % 2 === 0;
+            });
+
+            displayNumbers("evenList", evenNumbers);
+        }
+
+        // Function to show odd numbers
+        function showOdd() {
+
+            oddNumbers = numbers.filter(function(number) {
+                return number % 2 !== 0;
+            });
+
+            displayNumbers("oddList", oddNumbers);
+        }
+
+        // Function to clear all arrays
+        function clearAll() {
+
+            numbers = [];
+
+            evenNumbers = [];
+
+            oddNumbers = [];
+
+            document.getElementById("numberInput").value = "";
+
+            document.getElementById("message").innerHTML = "";
+
+            displayNumbers("originalList", numbers);
+
+            displayNumbers("evenList", evenNumbers);
+
+            displayNumbers("oddList", oddNumbers);
+        }
+
+    </script>
+
+</body>
+</html>
