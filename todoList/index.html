@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Manager</title>
+
+    <style>
+        /* CSS Styling */
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #f8f8f8;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            padding: 7px;
+            width: 130px;
+            margin-right: 8px;
+        }
+
+        button {
+            background-color: #087df0;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        #taskList li {
+            margin-bottom: 10px;
+        }
+
+        .deleteBtn {
+            margin-left: 8px;
+        }
+
+        .deleteBtn:hover {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>1. To-Do List Manager</h2>
+
+        <!-- Input field -->
+        <input type="text" id="taskInput"
+               placeholder="Enter a task">
+
+        <!-- Buttons -->
+        <button onclick="addTask()">Add Task</button>
+        <button onclick="clearAll()">Clear All</button>
+
+        <!-- Task list -->
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        // Array to store all tasks
+        let tasks = [];
+
+        // Function to add a task
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+
+            let task = input.value.trim();
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            // Add task to array
+            tasks.push(task);
+
+            // Display updated task list
+            displayTasks();
+
+            // Clear input field
+            input.value = "";
+        }
+
+        // Function to display tasks
+        function displayTasks() {
+
+            let taskList = document.getElementById("taskList");
+
+            // Clear previous list
+            taskList.innerHTML = "";
+
+            // Loop through array
+            tasks.forEach(function(task, index) {
+
+                let li = document.createElement("li");
+
+                li.textContent = task;
+
+                // Create delete button
+                let deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+
+                deleteButton.className = "deleteBtn";
+
+                // Delete button functionality
+                deleteButton.onclick = function() {
+                    deleteTask(index);
+                };
+
+                li.appendChild(deleteButton);
+
+                taskList.appendChild(li);
+
+            });
+        }
+
+        // Function to delete a task
+        function deleteTask(index) {
+
+            tasks.splice(index, 1);
+
+            displayTasks();
+        }
+
+        // Function to clear all tasks
+        function clearAll() {
+
+            tasks = [];
+
+            displayTasks();
+        }
+
+    </script>
+
+</body>
+</html>
